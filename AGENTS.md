@@ -6,11 +6,11 @@ Portal for work-focused DCYFR experiences: CLI reference, editor extensions, pro
 
 ## Stack
 
-- Next.js `16.4.6` (pinned) with React `^19.0.0`, TypeScript `^5`
+- Next.js `16.4.6` (pinned) with React `^19.0.0`, TypeScript `^6`
 - Tailwind CSS `^4.3.3` through `@tailwindcss/postcss`; there is no Tailwind config file
 - shadcn (`new-york` style) with the `@dcyfr-labs` registry (`https://registry.dcyfr.ai/r/{name}.json`, see `components.json`); `sonner` toasts
 - `@vercel/analytics`, `@vercel/speed-insights`, `next-themes`. This is the only site in the family without Sentry: there is no `@sentry/nextjs` dependency and no instrumentation or Sentry config files.
-- Playwright `^1.58.2`; ESLint `^9` flat config (`eslint.config.mjs`)
+- Playwright `^1.58.2`; ESLint `^10` flat config (`eslint.config.mjs`)
 
 ## Directory map
 
@@ -49,7 +49,7 @@ There is no `.env.example`. The app reads one optional variable at runtime, plus
 
 ## CI
 
-- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 20.
+- `ci.yml`: `typecheck`, `lint` and `build` matrix on Node 24.
 - `design-tokens.yml`: palette and primitive-color guards, identity-clobber and theme-wiring checks.
 - `visual-regression.yml`: runs on Vercel preview `deployment_status` or dispatch (`base_url`, `update_baselines`); contrast spec, then snapshots (Node 22).
 - `codeql.yml`, `semgrep.yml`: weekly (Monday 09:00 UTC), PRs and pushes to `main`; Semgrep needs `SEMGREP_APP_TOKEN`. The Dependabot auto-merge workflows handle dependency PRs.
